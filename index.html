@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Matrícula 2026 · Universidad de México</title>
+  <meta name="description" content="Dashboard interactivo de la matrícula 2026: género, nivel académico, estado de origen, lenguas originarias, afrodescendencia y discapacidad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span> Universidad de México · Ciclo 2026</div>
+        <h1>Dashboard de Matrícula</h1>
+        <p>Análisis interactivo de los <strong>10,054</strong> estudiantes registrados: origen, nivel académico, género, lenguas originarias, afrodescendencia y discapacidad.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-light" id="btn-csv" type="button">⬇ Exportar CSV</button>
+        <button class="btn btn-solid" id="btn-json" type="button">⬇ Descargar JSON</button>
+      </div>
+    </header>
+
+    <!-- ================= FILTROS ================= -->
+    <section class="filters" aria-label="Filtros del dashboard">
+      <div class="filter">
+        <label for="f-nivel">Nivel académico</label>
+        <select id="f-nivel"><option value="">Todos</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-genero">Género</label>
+        <select id="f-genero"><option value="">Todos</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-estado">Estado de origen</label>
+        <select id="f-estado"><option value="">Todos</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-sede">Sede</label>
+        <select id="f-sede"><option value="">Todas</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-categoria">Categoría</label>
+        <select id="f-categoria"><option value="">Todas</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-lengua">Lengua</label>
+        <select id="f-lengua"><option value="">Todas</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-afro">Afrodescendiente</label>
+        <select id="f-afro"><option value="">Todos</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-discapacidad">Discapacidad</label>
+        <select id="f-discapacidad"><option value="">Todos</option></select>
+      </div>
+      <div class="filter filter-reset">
+        <label>&nbsp;</label>
+        <button class="btn btn-ghost" id="btn-reset" type="button">↺ Limpiar</button>
+      </div>
+      <div class="filter-count" id="filter-count"></div>
+    </section>
+
+    <!-- ================= KPIs ================= -->
+    <section class="kpis" aria-label="Indicadores clave">
+      <article class="kpi" id="kpi-total">
+        <div class="kpi-label">Total de estudiantes</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+      <article class="kpi k-pink" id="kpi-mujeres">
+        <div class="kpi-label">Participación femenina</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+      <article class="kpi k-accent" id="kpi-edad">
+        <div class="kpi-label">Edad promedio</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+      <article class="kpi k-violet" id="kpi-indigenas">
+        <div class="kpi-label">Estudiantes indígenas</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+      <article class="kpi k-blue" id="kpi-afro">
+        <div class="kpi-label">Afrodescendientes</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+      <article class="kpi k-red" id="kpi-disc">
+        <div class="kpi-label">Con discapacidad</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub"></div>
+      </article>
+    </section>
+
+    <!-- ================= GRÁFICAS ================= -->
+    <div class="section-head">
+      <h2>Panorama general</h2>
+      <span>Las gráficas se actualizan con los filtros seleccionados</span>
+    </div>
+
+    <section class="grid">
+      <article class="card span-4">
+        <div class="card-head"><h3>Distribución por género</h3><span class="hint">Estudiantes</span></div>
+        <div class="chart-box"><canvas id="chartGenero"></canvas></div>
+      </article>
+
+      <article class="card span-4">
+        <div class="card-head"><h3>Nivel académico</h3><span class="hint">Estudiantes</span></div>
+        <div class="chart-box"><canvas id="chartNivel"></canvas></div>
+      </article>
+
+      <article class="card span-4">
+        <div class="card-head"><h3>Distribución de edades</h3><span class="hint">Años cumplidos</span></div>
+        <div class="chart-box"><canvas id="chartEdad"></canvas></div>
+      </article>
+
+      <article class="card span-7">
+        <div class="card-head"><h3>Top estados de origen</h3><span class="hint">12 principales</span></div>
+        <div class="chart-box tall"><canvas id="chartEstados"></canvas></div>
+      </article>
+
+      <article class="card span-5">
+        <div class="card-head"><h3>Estudiantes por sede</h3><span class="hint">Campus</span></div>
+        <div class="chart-box tall"><canvas id="chartSede"></canvas></div>
+      </article>
+
+      <article class="card span-6">
+        <div class="card-head"><h3>Programas con mayor matrícula</h3><span class="hint">Top 10</span></div>
+        <div class="chart-box tall"><canvas id="chartProgramas"></canvas></div>
+      </article>
+
+      <article class="card span-6">
+        <div class="card-head"><h3>Lenguas originarias</h3><span class="hint">Top 12 · excluye español</span></div>
+        <div class="chart-box tall"><canvas id="chartLenguas"></canvas></div>
+      </article>
+
+      <article class="card span-6">
+        <div class="card-head"><h3>Categoría / sostenimiento</h3><span class="hint">Tipo de beca</span></div>
+        <div class="chart-box"><canvas id="chartCategoria"></canvas></div>
+      </article>
+
+      <article class="card span-6">
+        <div class="card-head"><h3>Tipo de discapacidad</h3><span class="hint">Solo estudiantes con discapacidad</span></div>
+        <div class="chart-box"><canvas id="chartDiscapacidad"></canvas></div>
+      </article>
+    </section>
+
+    <!-- ================= TABLA ================= -->
+    <div class="section-head">
+      <h2>Detalle de estudiantes</h2>
+      <span>Busca, ordena y navega por los registros</span>
+    </div>
+
+    <section class="card table-card">
+      <div class="table-tools">
+        <input id="table-search" type="search" placeholder="Buscar por programa, estado, lengua, nivel…" />
+        <select id="page-size" aria-label="Registros por página">
+          <option value="15">15 por página</option>
+          <option value="25">25 por página</option>
+          <option value="50">50 por página</option>
+          <option value="100">100 por página</option>
+        </select>
+        <div class="spacer"></div>
+        <span class="table-meta" id="table-meta"></span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr id="table-head"></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="foot">
+      <p>
+        <b>Fuente:</b> 06-1 Universidad de Mexico.xlsx · <b>Conversión:</b> Excel → JSON (tableconvert.com) ·
+        <b>Visualización:</b> HTML, CSS y JavaScript con Chart.js
+      </p>
+      <p>Dashboard interactivo · 10,054 registros · Ciclo 2026</p>
+    </footer>
+  </div>
+
+  <!-- Librerías y datos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
